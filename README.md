@@ -1,8 +1,11 @@
-# TalentScope — Job Market Intelligence
-Python phase, pending owner review. Extract the original Kaggle archive (https://www.kaggle.com/datasets/arshkon/linkedin-job-postings) into `01_Data/Raw`. Install `requirements.txt`, then run `python 02_Python/Scripts/pipeline.py` from the project root. The pipeline generates 11 cleaned CSVs, quarantined orphan records, profiling reports, aggregate analysis and charts. Notebooks are review interfaces to the shared pipeline; run sequentially or use the script. Raw and processed data are excluded from Git.
+# TalentScope
 
-## Methodology
-One row per job in postings; bridge tables retain multi-valued associations. Exact duplicates after whitespace cleaning are removed. Unknown remote status is not treated as onsite. Salary estimates use positive reported median or a valid range midpoint; annualization assumes 2,080 working hours, 52 weeks, 26 biweekly periods, or 12 months. No currency conversion is performed. USD base salary analysis excludes other currencies; no missing salary imputation. The salary figures are estimates and may not represent actual earnings. Observational results describe the scraped LinkedIn sample from March–April 2024, not the current or entire job market. SQL Server import has not been tested. No causal claims.
+Analysis of LinkedIn job postings from 2024.
 
-## Reproduce and verify
-Run `python -m pip install -r requirements.txt`, then `python 02_Python/Scripts/pipeline.py` and `python 02_Python/Scripts/verify.py`. Generated reports and charts are reproduced locally; the source-only review branch does not include them. Full fresh-kernel verification remains outstanding; previous local checks exercised notebook code cells separately.
+## Python
+
+Download the [dataset](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings) and extract it into `01_Data/Raw`.
+
+Install the packages in `requirements.txt` and run the notebooks in order (01 to 07). Cleaned CSV files are saved in `01_Data/Processed`.
+
+Salary estimates use annualized USD base salaries for comparisons. Missing remote information is kept as unknown. The dataset is a sample, not the entire job market.
